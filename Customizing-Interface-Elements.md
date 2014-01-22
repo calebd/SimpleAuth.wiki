@@ -5,14 +5,26 @@ You can customize behaviors such as these by configuring the `SimpleAuthPresentI
 You can configure this globally if you like:
 
 ```objc
+SimpleAuthInterfaceHandler handler = ^(UIViewController *controller) {
+    MyCustomNavigationController *navigation = [[MyCustomNavigationController alloc] initWithRootViewController:controller];
+    UIViewController *root = [[[[UIApplication sharedApplication] delegate] window] rootViewController];
+    [root presentViewController:navigation animated:YES completion:nil];
+};
 SimpleAuth.configuration[@"tumblr"] = @{
     // consumer_key and consumer_secret
-    
-    // Change navigation controller class
-    SimpleAuthPresentInterfaceBlockKey : ^(UIViewController *controller) {
-        MyCustomNavigationController *navigation = [[MyCustomNavigationController alloc] initWithRootViewController:controller];
-        UIViewController *root = [[[[UIApplication sharedApplication] delegate] window] rootViewController];
-        [root presentViewController:navigation animated:YES completion:nil];
-    }
+    SimpleAuthPresentInterfaceBlockKey : handler
 };
+```
+
+Although, it may be better to configure this on a single authentication since you have more context:
+
+```objc
+SimpleAuthInterfaceHandler handler = ^(UIViewController *controller) {
+    MyCustomNavigationController *navigation = [[MyCustomNavigationController alloc] initWithRootViewController:controller];
+    [self presentViewController:navigation animated:YES completion:nil];
+};
+NSDictionary *options = @{
+    SimpleAuthPresentInterfaceBlockKey : handler
+};
+[SimpleAuth authorize:@"tumblr" options:options completion:^(id responseObject, NSError *error) {}];
 ```
