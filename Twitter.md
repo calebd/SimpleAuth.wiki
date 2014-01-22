@@ -1,5 +1,3 @@
-# Twitter
-
 The Twitter provider currently comes in two flavors: system and web. Both providers require `consumer_key` and `consumer_secret` to be present.
 
 ## System
