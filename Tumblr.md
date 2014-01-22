@@ -5,6 +5,9 @@ This provider shows a web view controller by passing it to the block specified b
 ### Examples
 
 ```objc
-SimpleAuth.configuration[@"tumblr"] = @{};
+SimpleAuth.configuration[@"tumblr"] = @{
+    @"consumer_key" : @"CONSUMER_KEY",
+    @"consumer_secret" : @"CONSUMER_SECRET",
+};
 [SimpleAuth authorize:@"tumblr" completion:^(id responseObject, NSError *error) {}];
 ```

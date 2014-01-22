@@ -9,7 +9,10 @@ The system provider interacts with `Accounts.framework` and `Social.framework` t
 ### Examples
 
 ```objc
-SimpleAuth.configuration[@"twitter"] = @{};
+SimpleAuth.configuration[@"twitter"] = @{
+    @"consumer_key" : @"CONSUMER_KEY",
+    @"consumer_secret" : @"CONSUMER_SECRET"
+};
 [SimpleAuth authorize:@"twitter" completion:^(id responseObject, NSError *error) {}];
 ```
 
@@ -22,6 +25,9 @@ This provider shows a web view controller by passing it to the block specified b
 ### Examples
 
 ```objc
-SimpleAuth.configuration[@"twitter-web"] = @{};
+SimpleAuth.configuration[@"twitter-web"] = @{
+    @"consumer_key" : @"CONSUMER_KEY",
+    @"consumer_secret" : @"CONSUMER_SECRET"
+};
 [SimpleAuth authorize:@"twitter-web" completion:^(id responseObject, NSError *error) {}];
 ```

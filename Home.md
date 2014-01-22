@@ -2,3 +2,4 @@ Providers:
 
 - [[Twitter]]
 - [[Tumblr]]
+- [[Instagram]]
