@@ -10,5 +10,5 @@ The system provider interacts with `Accounts.framework` and `Social.framework` t
 
 ```objc
 SimpleAuth.configuration[@"twitter"] = @{};
-[SimpleAuth authorize:@"twitter" completion:(void (^) (id responseObject, NSError *error) {}];
+[SimpleAuth authorize:@"twitter" completion:^(id responseObject, NSError *error) {}];
 ```
