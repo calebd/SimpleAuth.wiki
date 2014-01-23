@@ -1,4 +1,4 @@
-The Instagram provider authenticates the user via a web view. It requires `client_id` and `SimpleAuthRedirectURIKey` to be present. Install by adding `pod 'SimpleAuth/Tumblr` to your `Podfile`. Its provider type is `tumblr`.
+The Instagram provider authenticates the user via a web view. It requires `client_id` and `SimpleAuthRedirectURIKey` to be present. Install by adding `pod 'SimpleAuth/Instagram` to your `Podfile`. Its provider type is `instagram`.
 
 Instagram does not respect redirect URIs passed at runtime, so you must provide SimpleAuth with the redirect URI that you provided on [http://instagram.com/developer/]().
 
