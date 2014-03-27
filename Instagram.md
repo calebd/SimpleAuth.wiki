@@ -8,7 +8,7 @@ This provider shows a web view controller by passing it to the block specified b
 
 ```objc
 SimpleAuth.configuration[@"instagram"] = @{
-    @"client_id" : @"CLIENET_ID",
+    @"client_id" : @"CLIENT_ID",
     SimpleAuthRedirectURIKey : @"https://mysite.com/auth/instagram/callback"
 };
 [SimpleAuth authorize:@"instagram" completion:^(id responseObject, NSError *error) {}];
