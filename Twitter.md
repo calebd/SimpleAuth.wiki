@@ -1,33 +1,39 @@
-The Twitter provider currently comes in two flavors: system and web. Both providers require `consumer_key` and `consumer_secret` to be present.
+## Twitter
 
-## System
+The Twitter provider comes in two flavors: ==system== and ==web==.
 
-The system provider interacts with `Accounts.framework` and `Social.framework` to provide authentication. Install the system provider by adding `pod 'SimpleAuth/Twitter'` to your `Podfile`. Its provider type is `twitter`.
+### Required Parameters
 
- If multiple accounts are present, it creates a `UIActionSheet` and passes it to the block specified by `SimpleAuthPresentInterfaceBlockKey`. By default, that block shows the action sheet on `[[[UIApplication sharedApplication] delegate] window]`.You can read more about this in [[Customizing Interface Elements]].
+Both Twitter providers require the following parameters:
 
-### Examples
+- `consumer_key`
+- `consumer_secret`
 
-```objc
-SimpleAuth.configuration[@"twitter"] = @{
-    @"consumer_key" : @"CONSUMER_KEY",
-    @"consumer_secret" : @"CONSUMER_SECRET"
-};
-[SimpleAuth authorize:@"twitter" completion:^(id responseObject, NSError *error) {}];
+### Configuration
+
+```swift
+let twitterConfiguration = [
+  "consumer_key" : "",
+  "consumer_secret" : ""
+]
+SimpleAuth.configuration["twitter"] = twitterConfiguration
+SimpleAuth.configuration["twitter-web"] = twitterConfiguration
 ```
 
-## Web
+### Usage
 
-The web provider users a web view to authenticate the user. Install the web provider by adding `pod 'SimpleAuth/TwitterWeb` to your `Podfile`. Its provider type is `twitter-web`.
+```swift
+// System
+SimpleAuth.authenticateWithProvider("twitter") { responseObject, error in }
 
-This provider shows a web view controller by passing it to the block specified by `SimpleAuthPresentInterfaceBlockKey`. By default, this block wraps the given view controller in a `UINavigationController` and presents that controller on the topmost presented view controller. Likewise, the controller is dismissed by passing it to the block specified by `SimpleAuthDismissInterfaceBlockKey`. You can read more about this in [[Customizing Interface Elements]].
-
-### Examples
-
-```objc
-SimpleAuth.configuration[@"twitter-web"] = @{
-    @"consumer_key" : @"CONSUMER_KEY",
-    @"consumer_secret" : @"CONSUMER_SECRET"
-};
-[SimpleAuth authorize:@"twitter-web" completion:^(id responseObject, NSError *error) {}];
+// Web
+SimpleAuth.authenticateWithProvider("twitter-web") { responseObject, error in }
 ```
+
+### System Authentication
+
+The system provider interacts with `Accounts.framework` and `Social.framework` to provide authentication. Install the system provider by adding `pod 'SimpleAuth/Twitter'` to your `Podfile`. Its provider type is `twitter`. If multiple accounts are present, SimpleAuth will present a `UIActionSheet` with the options.
+
+### Web Authentication
+
+The web provider users a web view to authenticate the user. Install the web provider by adding `pod 'SimpleAuth/TwitterWeb'` to your `Podfile`. Its provider type is `twitter-web`. This provider presents a web view controller that allows the user to authenticate.
