@@ -1,6 +1,6 @@
 ## Twitter
 
-The Twitter provider comes in two flavors: ==system== and ==web==.
+The Twitter provider comes in two flavors: system and web.
 
 ### Required Parameters
 
