@@ -1,1 +1,3 @@
-hi. please add more documentation
+        SimpleAuth.configuration()["facebook"] = [
+            "app_id"  : ""
+        ]
