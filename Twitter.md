@@ -16,8 +16,8 @@ let twitterConfiguration = [
   "consumer_key" : "",
   "consumer_secret" : ""
 ]
-SimpleAuth.configuration["twitter"] = twitterConfiguration
-SimpleAuth.configuration["twitter-web"] = twitterConfiguration
+SimpleAuth.configuration()["twitter"] = twitterConfiguration
+SimpleAuth.configuration()["twitter-web"] = twitterConfiguration
 ```
 
 ### Usage
